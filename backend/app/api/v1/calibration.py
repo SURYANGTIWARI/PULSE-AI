@@ -89,6 +89,7 @@ def ensure_default_model_run(db: Session) -> ModelRun:
     return run
 
 
+@router.get("", response_model=ModelRunResponse)
 @router.get("/latest", response_model=ModelRunResponse)
 @router.get("/metrics", response_model=ModelRunResponse)
 def get_calibration_metrics(db: Session = Depends(get_db)):

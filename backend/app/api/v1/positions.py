@@ -272,6 +272,7 @@ def _close_guard(position_id: str, exit_price_override: Optional[float], db: Ses
     return _build_closed_item(pos)
 
 
+@router.get("", response_model=List[PositionResponse])
 @router.get("/active", response_model=List[PositionResponse])
 def get_active_positions(db: Session = Depends(get_db)):
     positions = (

@@ -31,6 +31,12 @@ class BacktestResponse(BaseModel):
     transaction_costs_paid: float
     equity_curve: List[EquityPoint]
 
+@router.get("", response_model=BacktestResponse)
+def get_default_backtest():
+    return execute_backtest(BacktestRequest())
+
+
+@router.post("", response_model=BacktestResponse)
 @router.post("/run", response_model=BacktestResponse)
 def execute_backtest(req: BacktestRequest):
     try:

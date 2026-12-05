@@ -59,6 +59,7 @@ def resolve_spot_price(symbol: str) -> float:
         return float(candles[-1]["close"])
     raise HTTPException(status_code=404, detail=f"No authentic market spot price available for {symbol}")
 
+@router.get("", response_model=PortfolioSummaryResponse)
 @router.get("/portfolio", response_model=PortfolioSummaryResponse)
 def get_portfolio_summary(db: Session = Depends(get_db)):
     port = get_or_create_portfolio(db)

@@ -17,6 +17,7 @@ def get_market_status():
         "disclaimer": "Probabilistic AI analytics for educational & paper-trading evaluation only. Not SEBI-registered investment advice."
     }
 
+@router.get("/overview", response_model=List[InstrumentSchema])
 @router.get("/instruments", response_model=List[InstrumentSchema])
 def get_instruments():
     return market_provider.get_instruments()

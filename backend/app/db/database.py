@@ -1,11 +1,19 @@
 import os
+from dotenv import load_dotenv
 from sqlalchemy import create_engine, text
 from sqlalchemy.orm import sessionmaker, declarative_base
 
 # Absolute path to Mac's persistent local single-user SQLite database: backend/pulse_local.db
 BACKEND_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+load_dotenv(os.path.join(BACKEND_DIR, ".env"))
+
 LOCAL_DB_PATH = os.path.join(BACKEND_DIR, "pulse_local.db")
-DATABASE_URL = os.getenv("DATABASE_URL", f"sqlite:///{LOCAL_DB_PATH}")
+_raw_db_url = os.getenv("DATABASE_URL", f"sqlite:///{LOCAL_DB_PATH}").strip()
+if _raw_db_url.startswith("sqlite:///./"):
+    _rel_name = _raw_db_url[len("sqlite:///./"):]
+    DATABASE_URL = f"sqlite:///{os.path.join(BACKEND_DIR, _rel_name)}"
+else:
+    DATABASE_URL = _raw_db_url
 
 engine = create_engine(
     DATABASE_URL,
