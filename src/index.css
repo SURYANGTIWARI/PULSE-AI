@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-obsidian: #101010;
+    --surface-charcoal: #191919;
+    --border-subtle: #2A2A2A;
+    --accent-gold: #D6A344;
+    --bull-emerald: #00D978;
+    --bear-crimson: #FF453A;
+  }
+
+  body {
+    background-color: #101010;
+    color: #C8C8C8;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+/* Custom Scrollbar for Institutional Terminal Feel */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #101010;
+}
+::-webkit-scrollbar-thumb {
+  background: #2A2A2A;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(214, 163, 68, 0.4);
+}
+
+/* Dark Glassmorphic Utility Classes */
+.glass-panel {
+  background: rgba(25, 25, 25, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid #2A2A2A;
+}
+
+.glass-panel-gold {
+  background: rgba(25, 25, 25, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(214, 163, 68, 0.25);
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.5), 0 0 15px -3px rgba(214, 163, 68, 0.08);
+}
+
+.glass-panel-hover {
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.glass-panel-hover:hover {
+  border-color: rgba(214, 163, 68, 0.45);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px -4px rgba(0, 0, 0, 0.7), 0 0 20px -2px rgba(214, 163, 68, 0.15);
+}
+
+/* Gold Metallic Text Shimmer */
+.gold-gradient-text {
+  background: linear-gradient(135deg, #FFF0D0 0%, #D6A344 50%, #9A7426 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}

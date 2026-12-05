@@ -1,0 +1,23 @@
+# Dependencies & Virtual Environments
+node_modules/
+backend/venv/
+venv/
+
+# Python Caches & Artifacts
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# OS & Logs
+.DS_Store
+**/.DS_Store
+*.log
+backend/app/data/live_candles_cache.json.tmp
+
+# Explicitly track persistent SQLite databases, live NSE session cache, and compiled SPA build
+!*.db
+!backend/*.db
+!backend/app/data/live_candles_cache.json
+!dist/
